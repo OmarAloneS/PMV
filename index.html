@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexFormatos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section id="auth">
+  <div class="box">
+    <div class="brand">LexFormatos</div><p class="sub">Plataforma de documentos jurídicos</p>
+    <div class="tabs"><button id="tLogin" class="on" onclick="tab('login')">Iniciar sesión</button><button id="tReg" onclick="tab('reg')">Registrarme</button></div>
+    <div id="fName" class="hide"><label>Nombre completo</label><input id="name" autocomplete="name"></div>
+    <label>Correo</label><input id="email" type="email" autocomplete="email">
+    <label>Contraseña</label><input id="pass" type="password">
+    <div id="fPass2" class="hide"><label>Confirmar contraseña</label><input id="pass2" type="password"></div>
+    <div class="msg" id="msg"></div>
+    <button class="btn full" id="go" onclick="submitAuth()">Entrar</button>
+  </div>
+</section>
+
+<section id="app" class="hide">
+  <header><span class="brand">LexFormatos</span><span><span id="who" style="margin-right:12px;color:var(--mu)"></span><button class="btn sec" onclick="logout()">Salir</button></span></header>
+  <nav class="stepper" id="stepper">
+    <button class="step on" data-s="1" onclick="go(1)"><i>1</i>Catálogo</button>
+    <span class="sep"></span>
+    <button class="step" data-s="2" onclick="go(2)" disabled><i>2</i>Edición</button>
+    <span class="sep"></span>
+    <button class="step" data-s="3" onclick="go(3)" disabled><i>3</i>Descarga</button>
+  </nav>
+
+  <!-- Paso 1: catálogo -->
+  <main id="vCatalog">
+    <h2>Catálogo de formatos legales</h2>
+    <p class="lead">Seleccione un formato para editarlo. Después podrá descargarlo o imprimirlo.</p>
+    <div class="bar" id="chips"><input id="q" placeholder="Buscar formato…" aria-label="Buscar formato" oninput="render()"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <!-- Pasos 2 y 3: edición y descarga -->
+  <main id="vWork" class="hide">
+    <div class="wbar"><h2 id="wtitle"></h2><div class="wact" id="wact"></div></div>
+    <div class="wnote" id="wnote"></div>
+    <div class="mmain"><div id="form"></div><div class="pv"><div id="doc"></div></div></div>
+  </main>
+</section>
+
+<script src="auth.js"></script>
+<script src="formatos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
